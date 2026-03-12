@@ -5,62 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Final Lab Assignment</title>
 </head>
+<style>
+    body {
+        background-image:url("wallpaper.jpg");
+        background-size: cover;
+        margin: 0; 
+        padding: 10px; 
+    }
+    div {
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 10px;
+        border-radius: 15px;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    #musicButton {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 10px 15px;
+        background-color: #333;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        z-index: 1000;
+        font-size: 14px;
+    }
+
+    #musicButton:hover {
+        background-color: #555;
+    }
+</style>
 <body>
-    <h3>ข้อที่ 1: ระบบคำนวณภาษีหัก ณ ที่จ่าย (Tax Withholding Calculator)</h3>
-    <h4 id="message1">กรอกรายได้รวมต่อปี</h4>
-    <form id="form1">
-        <div style="margin-bottom: 10px;">
-            <label for="income">รายได้รวมต่อปี:</label>
-            <input type="number" id="income" required>
-            <button type="submit">ส่ง</button>
-            <button type="reset">ยกเลิก</button>
-        </div>
-        <p id="message2"></p>
-    </form>
-    <hr>
-    <h3>ข้อที่ 2: ระบบจัดการสต็อกสินค้า (POS Inventory System)/h3>
-    <h4>รายการสต็อกสินค้าปัจจุบัน</h4>
-    <table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
-        <thead>
-            <tr style="background-color: #f2f2f2;">
-                <th>รหัสสินค้า</th>
-                <th>ชื่อสินค้า</th>
-                <th>ราคา</th>
-                <th>คงเหลือ (ชิ้น)</th>
-            </tr>
-        </thead>
-        <tbody id="productTableBody">
-            </tbody>
-    </table>
 
-    <h4 id="message3">กรอกรหัสสินค้าและจำนวนที่ต้องการซื้อ</h4>
-    <form id="form2">
-        <div style="margin-bottom: 10px;">
-            <label for="idProduct">รหัสสินค้า (101-104):</label>
-            <input type="number" id="idProduct" min="101" max="104" required>
-        </div>
+    <div>
+        <button id="musicButton" onclick="toggleMusic()">🎵 เปิด/ปิด เพลง</button>
+        <audio id="bg-music" loop>
+            <source src="Lasting Happiness to You.mp3" type="audio/mpeg">
+        </audio>
+        <h3>ข้อที่ 1: ระบบคำนวณภาษีหัก ณ ที่จ่าย (Tax Withholding Calculator)</h3>
+        <h4 id="message1">กรอกรายได้รวมต่อปี</h4>
+        <form id="form1">
+            <div>
+                <label for="income">รายได้รวมต่อปี:</label>
+                <input type="number" id="income" required>
+                <p id="message2"></p>
+                <button type="submit">ส่ง</button>
+                <button type="reset">ยกเลิก</button>
+            </div>
+            
+        </form>
+        <hr>
+        <h3>ข้อที่ 2: ระบบจัดการสต็อกสินค้า (POS Inventory System)</h3>
+        <h4>รายการสต็อกสินค้าปัจจุบัน</h4>
+        <table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    <th>รหัสสินค้า</th>
+                    <th>ชื่อสินค้า</th>
+                    <th>ราคา</th>
+                    <th>คงเหลือ (ชิ้น)</th>
+                </tr>
+            </thead>
+            <tbody id="productTableBody">
+                </tbody>
+        </table>
 
-        <div style="margin-bottom: 10px;">
-            <label for="amount">จำนวนสินค้าที่ซื้อ:</label>
-            <input type="number" id="amount" min="0" max="999" required>
-        </div>
-        <button type="submit">ซื้อ</button>
-        <button type="reset">ยกเลิก</button>
-        <p id="message4"></p>
-    </form>
-    <hr>
-    <h3>ข้อที่ 3: ระบบแปลงสกุลเงินเพื่อการนำเข้า (Currency Converter for Import)</h3>
-     <form id="form3">
-        <div style="margin-bottom: 10px;">
-            <label for="money">ราคาต้นทุนสินค้า:</label>
-            <input type="number" id="money" min="0" required>
-            <label for="money">USD</label>
-        </div>
-        <button type="submit">ส่ง</button>
-        <button type="reset">ยกเลิก</button>
-        <p id="message5"></p>
-     </form>
-     <hr>
+        <h4 id="message3">กรอกรหัสสินค้าและจำนวนที่ต้องการซื้อ</h4>
+        <form id="form2">
+            <div>
+                <label for="idProduct">รหัสสินค้า (101-104):</label>
+                <input type="number" id="idProduct" min="101" max="104" required>
+                <div></div>
+                <label for="amount">จำนวนสินค้าที่ซื้อ:</label>
+                <input type="number" id="amount" min="0" max="999" required>
+                <p id="message4"></p>
+                <button type="submit">ซื้อ</button>
+                <button type="reset">ยกเลิก</button>
+            </div>            
+        </form>
+        <hr>
+        <h3>ข้อที่ 3: ระบบแปลงสกุลเงินเพื่อการนำเข้า (Currency Converter for Import)</h3>
+        <form id="form3">
+            <div style="margin-bottom: 10px;">
+                <label for="money">ราคาต้นทุนสินค้า:</label>
+                <input type="number" id="money" min="0" required>
+                <label for="money">USD</label>
+                <p id="message5"></p>
+                <button type="submit">ส่ง</button>
+                <button type="reset">ยกเลิก</button>
+            </div>
+        </form>
+    </div>
 
     <script>
         //ข้อที่ 1: ระบบคำนวณภาษีหัก ณ ที่จ่าย (Tax Withholding Calculator)
@@ -184,7 +221,29 @@
             messagePrice.innerText = `ราคาต้นทุนสุทธิ: ${costPrice} THB`;
         });
 
+        //  ตกแต่ง 
+        //** เพลง **
+        // สคริปต์เพื่อให้เพลงเริ่มเล่นเมื่อผู้ใช้คลิกที่ไหนก็ได้บนหน้าเว็บ
+        window.addEventListener('click', () => {
+            const music = document.getElementById('bg-music');
+            if (music.paused) {
+                music.play();
+            }
+        }, { once: true }); // เล่นแค่ครั้งเดียวเมื่อคลิกครั้งแรก
+        document.getElementById('bg-music').volume = 0.05; // 20% ของความดัง
 
+        const audio = document.getElementById('bg-music');
+        const button = document.getElementById('musicButton');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                button.innerText = "🔇 ปิดเพลง";
+            } else {
+                audio.pause();
+                button.innerText = "🎵 เปิดเพลง";
+            }
+        }
     </script>
 
 </body>

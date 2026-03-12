@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Lab Assignment</title>
+</head>
+<body>
+    <h3>ข้อที่ 1: ระบบคำนวณภาษีหัก ณ ที่จ่าย (Tax Withholding Calculator)</h3>
+    <h4 id="message1">กรอกรายได้รวมต่อปี</h4>
+    <form id="form1">
+        <div style="margin-bottom: 10px;">
+            <label for="income">รายได้รวมต่อปี:</label>
+            <input type="number" id="income" required>
+            <button type="submit">ส่ง</button>
+            <button type="reset">ยกเลิก</button>
+        </div>
+        <p id="message2"></p>
+    </form>
+    <hr>
+    <h3>ข้อที่ 2: ระบบจัดการสต็อกสินค้า (POS Inventory System)/h3>
+    <h4>รายการสต็อกสินค้าปัจจุบัน</h4>
+    <table border="1" style="width: 100%; text-align: left; border-collapse: collapse;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>รหัสสินค้า</th>
+                <th>ชื่อสินค้า</th>
+                <th>ราคา</th>
+                <th>คงเหลือ (ชิ้น)</th>
+            </tr>
+        </thead>
+        <tbody id="productTableBody">
+            </tbody>
+    </table>
+
+    <h4 id="message3">กรอกรหัสสินค้าและจำนวนที่ต้องการซื้อ</h4>
+    <form id="form2">
+        <div style="margin-bottom: 10px;">
+            <label for="idProduct">รหัสสินค้า (101-104):</label>
+            <input type="number" id="idProduct" min="101" max="104" required>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label for="amount">จำนวนสินค้าที่ซื้อ:</label>
+            <input type="number" id="amount" min="0" max="999" required>
+        </div>
+        <button type="submit">ซื้อ</button>
+        <button type="reset">ยกเลิก</button>
+        <p id="message4"></p>
+    </form>
+    <hr>
+    <h3>ข้อที่ 3: ระบบแปลงสกุลเงินเพื่อการนำเข้า (Currency Converter for Import)</h3>
+     <form id="form3">
+        <div style="margin-bottom: 10px;">
+            <label for="money">ราคาต้นทุนสินค้า:</label>
+            <input type="number" id="money" min="0" required>
+            <label for="money">USD</label>
+        </div>
+        <button type="submit">ส่ง</button>
+        <button type="reset">ยกเลิก</button>
+        <p id="message5"></p>
+     </form>
+     <hr>
+
+    <script>
+        //ข้อที่ 1: ระบบคำนวณภาษีหัก ณ ที่จ่าย (Tax Withholding Calculator)
+        
+        //Input: รับค่า "รายได้รวมต่อปี" (Annual Income)
+        const incomeForm = document.getElementById('form1'); //Form
+        const annualIncome = document.getElementById('income'); //Input
+        const messageIncome = document.getElementById('message2'); //Output
+
+        //Logic:
+        incomeForm.addEventListener('submit',(e) => {
+            e.preventDefault();
+
+            const incomePerYear = annualIncome.value;
+            let taxRate = 0;
+
+            if (incomePerYear > 500000) {
+                taxRate = 0.15;
+            } else if (incomePerYear > 300000) {
+                taxRate = 0.1;
+            }else if (incomePerYear > 150000) {
+                taxRate = 0.05;
+            }else{
+                taxRate = 0;
+            }
+
+            const totalTax = incomePerYear * taxRate;
+            const incomeAfterTax = incomePerYear - totalTax;
+
+            //Output: แสดงจำนวนภาษีที่ต้องจ่าย และรายได้สุทธิหลังหักภาษี
+            messageIncome.textContent = `จำนวนภาษีที่ต้องจ่าย: ${totalTax} รายได้สุทธิหลังหักภาษี: ${incomeAfterTax}`
+        });
+        
+        //ข้อที่ 2: ระบบจัดการสต็อกสินค้า (POS Inventory System)
+        //Data: สร้างตัวแปร let products = [...] ที่เก็บ Object สินค้า (ID, ชื่อ, ราคา, จำนวนคงเหลือ) อย่างน้อย 3 รายการ
+        let products = [
+            { id: 101, name: "ปากกา", price: 10, amount: 10 },
+            { id: 102, name: "สมุดโน็ต", price: 50, amount: 1 },
+            { id: 103, name: "จอคอมพิวเตอร์", price: 3000, amount: 1 },
+            { id: 104, name: "เมาส์", price: 500, amount: 2 }
+        ];
+        //สร้างตารางอัพเดทสินค้า 
+        // ฟังก์ชันสำหรับวาดตาราง
+        function renderTable() {
+            const tableBody = document.getElementById('productTableBody');
+            tableBody.innerHTML = ""; // ล้างตารางเก่าก่อนวาดใหม่
+
+            for (const item of products) {
+                tableBody.innerHTML += `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td>${item.name}</td>
+                        <td>${item.price}</td>
+                        <td>${item.amount}</td>
+                    </tr>
+                `;
+            }
+        }
+        //เรียกใช้งานตอนเริ่มต้นเพื่อให้ตารางแสดงตั้งแต่เปิดหน้าเว็บ
+        renderTable();
+
+        //Logic:
+        const productForm = document.getElementById('form2'); //Form
+        const idInput = document.getElementById('idProduct'); //Input ID
+        const amountInput = document.getElementById('amount'); //Input Amount
+        const messageUpdate = document.getElementById('message4');
+
+        productForm.addEventListener('submit',(e) => {
+            e.preventDefault();
+
+            const id = idInput.value;
+            const amount = amountInput.value;
+
+            // ค้นหาสินค้า
+            const product = products.find((p) => p.id == id);
+
+            // ตรวจสอบสินค้า
+            if (!product) {
+                alert("ไม่พบรหัสสินค้านี้!");
+                return;
+            }
+
+            // เช็คจำนวนสต็อก
+            if (product.amount >= amount) {
+                // อัปเดตสต็อก
+                product.amount -= amount;
+                const totalPrice = product.price * amount;
+                renderTable();
+                messageUpdate.innerText = `สถานะล่าสุด: ซื้อ ${product.name} สำเร็จ คงเหลือ ${product.amount} ชิ้น`;
+            } else {
+                alert("สินค้าไม่เพียงพอ!");
+            }
+        });
+
+        //ข้อที่ 3: ระบบแปลงสกุลเงินเพื่อการนำเข้า (Currency Converter for Import)
+        const moneyForm = document.getElementById('form3'); //Form
+        const USDInput = document.getElementById('money'); //Input USD Money
+        const messagePrice = document.getElementById('message5');//Output
+        const API_URL = "https://v6.exchangerate-api.com/v6/4e3e59fe425b7518dc13018c/latest/USD";
+
+        fetch(API_URL)
+            .then(response => {
+                return response.json();
+            })
+            .then(data => {
+                console.log("ผลลัพธ์:", data.result);
+                exchangeData = data;
+            })
+            .catch(error => {
+                console.error("เกิดปัญหา:", error.message);
+            });
+
+            moneyForm.addEventListener('submit',(e) => {
+            e.preventDefault();
+
+            const USDPrice = USDInput.value;
+            const exchangeTHB = exchangeData.conversion_rates.THB;
+            const totalTHB = USDPrice * exchangeTHB;
+            const feeTHB = totalTHB * 0.03;
+            const costPrice = totalTHB + feeTHB;
+            messagePrice.innerText = `ราคาต้นทุนสุทธิ: ${costPrice} THB`;
+        });
+
+
+    </script>
+
+</body>
+</html>
